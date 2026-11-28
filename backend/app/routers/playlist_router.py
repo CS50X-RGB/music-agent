@@ -39,7 +39,6 @@ def get_my_playlists(request: Request, db: Session = Depends(get_db)):
     return playlists
 
 
-"""
 @router.get("/{playlist_id}")
 def get_playlist(playlist_id: UUID, db: Session = Depends(get_db)):
     playlist = service.get_playlist(db, playlist_id)
@@ -48,4 +47,3 @@ def get_playlist(playlist_id: UUID, db: Session = Depends(get_db)):
             status_code=status.HTTP_404_NOT_FOUND, detail="Playlist not found"
         )
     return playlist
-"""
