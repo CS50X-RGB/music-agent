@@ -4,8 +4,11 @@ import { Card } from "@heroui/react";
 import Image from "next/image";
 import { Play } from "lucide-react";
 import { PlaylistCardType } from "@/context/PlaylistType";
+import { useRouter } from "next/navigation";
 
 export default function PlaylistCard({ card }: { card: PlaylistCardType }) {
+  const router = useRouter();
+
   return (
     <Card className="w-64 rounded-2xl gap-3 p-3 bg-zinc-900 border border-zinc-800">
       <Card.Header className="relative w-full">

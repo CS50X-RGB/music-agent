@@ -65,7 +65,8 @@ class PlaylistService:
         return [
             PlaylistAll(
                 name=playlist.name,
-                session_id=playlist.id,
+                id=playlist.id,
+                songs=playlist.songs,
                 total_duration=self.calculate_playlist_duration(playlist.songs),
                 total_songs=len(playlist.songs),
             )

@@ -2,6 +2,8 @@ from uuid import UUID
 
 from pydantic import BaseModel, Field
 
+from backend.app.model.playlist import PlaylistSong
+
 
 class PlaylistSongCreate(BaseModel):
     ID: str
@@ -20,7 +22,8 @@ class PlaylistCreate(BaseModel):
 
 
 class PlaylistAll(BaseModel):
+    id: UUID
     name: str = Field(min_length=1, max_length=200)
-    session_id: UUID
     total_duration: int
     total_songs: int
+    songs: list[PlaylistSong]
