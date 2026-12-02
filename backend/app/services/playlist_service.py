@@ -6,7 +6,12 @@ from sqlalchemy.orm import Session, selectinload
 from agent.app.aws.s3 import s3
 from backend.app.model.playlist import Playlist, PlaylistSong
 from backend.app.repositories.playlist_repository import PlaylistRepo
-from backend.app.schemas.playlist import PlaylistAll, PlaylistCreate
+from backend.app.schemas.playlist import (
+    PlaylistAll,
+    PlaylistCreate,
+    PlaylistSongCreate,
+    PlaylistSongSchema,
+)
 
 
 class PlaylistService:
@@ -66,7 +71,18 @@ class PlaylistService:
             PlaylistAll(
                 name=playlist.name,
                 id=playlist.id,
-                songs=playlist.songs,
+                songs=[
+                    PlaylistSongSchema(
+                        ID=song.id,
+                        Title=song.title,
+                        Reason=song.reason,
+                        AudioUrl=song.url,
+                        Duration=song.duration,
+                        Artist=song.artist,
+                        album_cover=song.album_cover,
+                    )
+                    for song in playlist.songs
+                ],
                 total_duration=self.calculate_playlist_duration(playlist.songs),
                 total_songs=len(playlist.songs),
             )

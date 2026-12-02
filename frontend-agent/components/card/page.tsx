@@ -5,10 +5,43 @@ import Image from "next/image";
 import { Play } from "lucide-react";
 import { PlaylistCardType } from "@/context/PlaylistType";
 import { useRouter } from "next/navigation";
+import { useState, useEffect } from "react";
+import { useMusicPlayer } from "@/context/useMusicPlayer";
+import MusicPlayerMain from "../MusicPlayerMain/page";
+import { Song } from "@/context/MuiscPlayerTypes";
 
 export default function PlaylistCard({ card }: { card: PlaylistCardType }) {
   const router = useRouter();
 
+  const {
+    songs,
+    setSongs,
+    currentSong: currSong,
+    isPlayling: isPlaying,
+    playSong: playing,
+    togglePlay,
+  } = useMusicPlayer();
+
+  useEffect(() => {
+    setSongs(card.songs);
+  }, []);
+
+  const isPlaylistSong = Boolean(currSong && songs.some((song) => song.ID === currSong.ID));
+  const [likedSongs, setLikedSongs] = useState<number[]>([]);
+
+  const toggleLike = (songId: number) => {
+    setLikedSongs((prev) =>
+      prev.includes(songId) ? prev.filter((id) => id !== songId) : [...prev, songId],
+    );
+  };
+
+  const handlePlaylistPlay = () => {
+    if (isPlaylistSong) {
+      togglePlay();
+    } else {
+      playing(songs[0]);
+    }
+  };
   return (
     <Card className="w-64 rounded-2xl gap-3 p-3 bg-zinc-900 border border-zinc-800">
       <Card.Header className="relative w-full">
