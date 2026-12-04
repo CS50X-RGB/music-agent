@@ -41,8 +41,8 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
         }
       }),
     );
-
-    //   await fs.unlink(filePath);
+    // Remove it if not saved
+    await fs.unlink(filePath);
 
     return NextResponse.json({
       songs: songs,

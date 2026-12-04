@@ -77,8 +77,8 @@ class S3:
         source_keys = []
 
         for page in paginator.paginate(
-            bucket=self.bucket_name,
-            prefix=src_prefix,
+            Bucket=self.bucket_name,
+            Prefix=src_prefix,
         ):
             for obj in page.get("Content", []):
                 source_keys.append(obj["Key"])
@@ -91,9 +91,9 @@ class S3:
             destination_key = dst_prefix + src_key[len(src_prefix) :]
 
             self.client.copy_object(
-                bucket=self.bucket_name,
-                key=destination_key,
-                copysource={"Bucket": self.bucket_name, "Key": src_key},
+                Bucket=self.bucket_name,
+                Key=destination_key,
+                CopySource={"Bucket": self.bucket_name, "Key": src_key},
             )
 
             moved_keys.append(destination_key)

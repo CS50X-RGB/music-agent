@@ -11,7 +11,7 @@ export default function Page() {
     queryFn: () => getData(playlistRouter.myPlaylist, {}),
   });
   return (
-    <div className="flex flex-col w-full">
+    <div className="grid grid-cols-3 grid-rows-3 gap-2 w-full">
       <h3 className="text-[rgb(199,243,107)] p-4 text-xl font-mono">[Liked Songs]</h3>
       {getProfilePlaylist?.data.map((playlist: PlaylistCardType, i: number) => (
         <PlaylistCard key={playlist.name ?? i} card={playlist} />
