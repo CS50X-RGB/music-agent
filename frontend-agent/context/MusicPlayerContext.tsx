@@ -10,6 +10,7 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [currSong, setCurrSong] = useState<Song | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [activePlaylistId, setactivePlaylistId] = useState<string | null>(null);
 
   const playing = (song: Song) => {
     if (currSong?.ID === song.ID) {
@@ -60,6 +61,8 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
         togglePlay,
         audioRef,
         songs,
+        activePlaylistId,
+        setactivePlaylistId: setactivePlaylistId,
       }}
     >
       {children}

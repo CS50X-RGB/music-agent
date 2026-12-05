@@ -5,43 +5,13 @@ import Image from "next/image";
 import { Play } from "lucide-react";
 import { PlaylistCardType } from "@/context/PlaylistType";
 import { useRouter } from "next/navigation";
-import { useState, useEffect } from "react";
-import { useMusicPlayer } from "@/context/useMusicPlayer";
-import MusicPlayerMain from "../MusicPlayerMain/page";
-import { Song } from "@/context/MuiscPlayerTypes";
+import { usePlaylistPlayer } from "@/context/usePlayistPlayer";
 
 export default function PlaylistCard({ card }: { card: PlaylistCardType }) {
   const router = useRouter();
 
-  const {
-    songs,
-    setSongs,
-    currentSong: currSong,
-    isPlayling: isPlaying,
-    playSong: playing,
-    togglePlay,
-  } = useMusicPlayer();
+  const { playPlaylist } = usePlaylistPlayer();
 
-  useEffect(() => {
-    setSongs(card.songs);
-  }, []);
-
-  const isPlaylistSong = Boolean(currSong && songs.some((song) => song.ID === currSong.ID));
-  const [likedSongs, setLikedSongs] = useState<number[]>([]);
-
-  const toggleLike = (songId: number) => {
-    setLikedSongs((prev) =>
-      prev.includes(songId) ? prev.filter((id) => id !== songId) : [...prev, songId],
-    );
-  };
-
-  const handlePlaylistPlay = () => {
-    if (isPlaylistSong) {
-      togglePlay();
-    } else {
-      playing(songs[0]);
-    }
-  };
   return (
     <Card className="w-64 rounded-2xl gap-3 p-3 bg-zinc-900 border border-zinc-800">
       <Card.Header className="relative w-full">
@@ -58,7 +28,7 @@ export default function PlaylistCard({ card }: { card: PlaylistCardType }) {
           type="button"
           aria-label="Play Chill Vibes playlist"
           className="absolute bottom-3 right-3 flex h-12 w-12 items-center justify-center rounded-full bg-[rgb(199,243,107)] text-black shadow-lg transition-transform hover:scale-110"
-          onClick={() => console.log("Play Chill Vibes")}
+          onClick={() => playPlaylist(card)}
         >
           <Play size={22} fill="currentColor" />
         </button>

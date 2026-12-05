@@ -16,4 +16,6 @@ export type MusicPlayerContextType = {
   playSong: (song: Song) => void;
   togglePlay: () => void;
   audioRef: React.RefObject<HTMLAudioElement | null>;
+  activePlaylistId: string | null;
+  setactivePlaylistId: React.Dispatch<React.SetStateAction<string | null>>;
 };
