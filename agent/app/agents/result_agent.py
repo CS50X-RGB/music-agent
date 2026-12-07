@@ -23,6 +23,7 @@ def result_agent(messages, results, playlist):
                     "id": "song-uuid",
                     "title": "Song Title",
                     "artist": "Artist Name",
+                    "s3_key" : "S3 Key",
                     "reason": "Why this song matches the user's prompt",
                     "duration" : "<duration of mp3 file using duration attribute of song>"
                     "audio_url": "<placeholder for the s3 bucket url link the mp3_url path from the object>"
@@ -36,7 +37,7 @@ def result_agent(messages, results, playlist):
     3. Use "session_id" for the playlist generation session ID, if available.
     4. Include every song from the generated playlist in the "songs" array.
     5. Each song must contain exactly these keys:
-      "ID", "Title", "Artist", "Reason","Duration", "AudioUrl".
+      "ID", "Title", "Artist", "Reason","Duration", "AudioUrl","ObjectKey".
     6. Preserve actual song duration from the duration attribute.
     7. Duration must be returned as a its present in minute:second format like it coming from object as string.
     8. Never invent or estimate duration.

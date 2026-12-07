@@ -36,6 +36,7 @@ class PlaylistService:
                     reason=song.Reason,
                     duration=song.Duration,
                     url=song.AudioUrl,
+                    s3_key=song.ObjectKey,
                     position=index,
                 )
                 for index, song in enumerate(data.songs)
@@ -55,6 +56,12 @@ class PlaylistService:
 
         result = db.execute(stmt)
         playlist = result.scalars().first()
+
+        if not playlist:
+            return None
+
+        for song in playlist.songs:
+            song.url = s3.get_playback_url(song.s3_key)
 
         return playlist
 
@@ -76,7 +83,7 @@ class PlaylistService:
                         ID=song.id,
                         Title=song.title,
                         Reason=song.reason,
-                        AudioUrl=song.url,
+                        AudioUrl=s3.get_playback_url(song.s3_key),
                         Duration=song.duration,
                         Artist=song.artist,
                         album_cover=song.album_cover,

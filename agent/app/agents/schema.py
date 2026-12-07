@@ -23,10 +23,10 @@ class PlaylistSong(BaseModel):
     embed_url: str | None = None
     mp3_url: str | None = None
     duration: str | None = None
+    object_key: str | None = None
 
 
 class Playlist(BaseModel):
     name: str
     songs: list[PlaylistSong]
     session_id: str | None = None
-

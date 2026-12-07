@@ -6,6 +6,7 @@ export type Song = {
   Duration: string;
   AudioUrl: string;
   album_cover?: string;
+  ObjectKey: string;
 };
 
 export type MusicPlayerContextType = {

@@ -11,6 +11,7 @@ class PlaylistSongCreate(BaseModel):
     Duration: str
     AudioUrl: str | None = None
     album_cover: str | None = None
+    ObjectKey: str | None = None
 
 
 class PlaylistCreate(BaseModel):

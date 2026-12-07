@@ -38,5 +38,6 @@ def youtube_agent(playlist: Playlist) -> Playlist:
     for song, audio in zip([s for s in playlist.songs if s.video_id], download):
         song.mp3_url = audio["mp3_url"]  # AWS LINK
         song.duration = audio["duration"]
+        song.object_key = audio["s3_key"]
 
     return playlist
