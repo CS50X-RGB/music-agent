@@ -1,14 +1,15 @@
+import base64
 from io import BytesIO
 
 import requests
 from PIL import Image
 
 
-def create_playlist_cover(uploaded_songs, output_path: str):
+def create_playlist_cover(uploaded_songs):
     SIZE = 1000
     HALF = SIZE // 2
 
-    canvas = Image.new("RGB", (SIZE, SIZE))
+    canvas = Image.new("RGB", (SIZE, SIZE), "black")
 
     songs = [song for song in uploaded_songs if song.get("thumbnail")[:4]]
 
@@ -31,6 +32,9 @@ def create_playlist_cover(uploaded_songs, output_path: str):
 
         canvas.paste(image, (x, y))
 
-    canvas.save(output_path, "JPEG", quality=95)
+    buffer = BytesIO()
+    canvas.save(buffer, "JPEG", quality=95)
 
-    return output_path
+    encoded_image = base64.b64encode(buffer.getvalue()).decode("utf-8")
+
+    return f"data:image/jpeg;base64,{encoded_image}"

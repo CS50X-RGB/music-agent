@@ -30,3 +30,4 @@ class Playlist(BaseModel):
     name: str
     songs: list[PlaylistSong]
     session_id: str | None = None
+    album_cover: str | None = None

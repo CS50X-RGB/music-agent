@@ -5,6 +5,7 @@ import uuid
 from agent.app.agents.schema import Playlist
 from agent.app.agents.youtube_mp3 import download_audio_batch
 from agent.app.tools.yotube_tools import search_youtube
+from agent.app.utils import create_image
 
 
 def youtube_agent(playlist: Playlist) -> Playlist:
@@ -34,7 +35,10 @@ def youtube_agent(playlist: Playlist) -> Playlist:
 
     download = download_audio_batch(batch, session_dir)
     shutil.rmtree(session_dir, ignore_errors=True)
+    playlist_image = create_image(download)
+
     playlist.session_id = session_id
+    playlist.album_cover = playlist_image
     for song, audio in zip([s for s in playlist.songs if s.video_id], download):
         song.mp3_url = audio["mp3_url"]  # AWS LINK
         song.duration = audio["duration"]

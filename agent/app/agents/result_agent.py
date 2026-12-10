@@ -18,6 +18,7 @@ def result_agent(messages, results, playlist):
         {{
             "playlist_name": "Playlist Name",
             "session_id": "session-uuid",
+            "album_cover": "album_cover",
             "songs": [
                 {{
                     "id": "song-uuid",
@@ -33,7 +34,7 @@ def result_agent(messages, results, playlist):
 
     Rules:
     1. Return valid JSON only. Do not include Markdown code fences or explanations.
-    2. Use "playlist_name" for the generated playlist's name.
+    2. Use "playlist_name" for the generated playlist's name.Use album_cover attribute of playlist.
     3. Use "session_id" for the playlist generation session ID, if available.
     4. Include every song from the generated playlist in the "songs" array.
     5. Each song must contain exactly these keys:
