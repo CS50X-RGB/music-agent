@@ -140,6 +140,7 @@ def download_audio_batch(songs, output_directory="temp"):
                 "mp3_path": str(mp3_path),
                 "s3_key": object_key,
                 "mp3_url": mp3_url,
+                "thumbnail": info["thumbnail"],
                 "duration": str(duration),
             }
         )
