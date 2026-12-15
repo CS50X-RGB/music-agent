@@ -3,9 +3,10 @@ from io import BytesIO
 
 import requests
 from PIL import Image
+from agent.app.cache import redis
 
 
-def create_playlist_cover(uploaded_songs):
+def create_playlist_cover(uploaded_songs, session_id):
     SIZE = 1000
     HALF = SIZE // 2
 
@@ -45,4 +46,7 @@ def create_playlist_cover(uploaded_songs):
 
     encoded_image = base64.b64encode(buffer.getvalue()).decode("utf-8")
 
+    redis.set(
+        f"music-agent:playlist-cover:{session_id}", encoded_image, ex=60 * 60 * 24 * 30
+    )
     return f"data:image/jpeg;base64,{encoded_image}"

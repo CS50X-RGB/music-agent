@@ -1,6 +1,6 @@
 import os
-import httpx
 
+import httpx
 from dotenv import load_dotenv
 from langchain_core.tools import tool
 
@@ -50,27 +50,32 @@ def search_youtube(songs: list[dict]) -> list[dict]:
                 video_id = item["id"]["videoId"]
                 snippet = item["snippet"]
 
-                videos.append({
-                    "title": snippet["title"],
-                    "channel": snippet["channelTitle"],
-                    "video_id": video_id,
-                    "url": f"https://www.youtube.com/watch?v={video_id}",
-                    "embed_url": f"https://www.youtube.com/embed/{video_id}",
-                })
+                videos.append(
+                    {
+                        "title": snippet["title"],
+                        "channel": snippet["channelTitle"],
+                        "video_id": video_id,
+                        "url": f"https://www.youtube.com/watch?v={video_id}",
+                        "embed_url": f"https://www.youtube.com/embed/{video_id}",
+                    }
+                )
             best_video = videos[0] if videos else None
-            results.append({
-                "song": title,
-                "artist": artist,
-                "video": best_video,
-            })                 
+            results.append(
+                {
+                    "song": title,
+                    "artist": artist,
+                    "video": best_video,
+                }
+            )
 
         except httpx.HTTPError:
-            results.append({
-                "song": title,
-                "artist": artist,
-                "videos": [],
-                "error": "YouTube search request failed",
-            })
+            results.append(
+                {
+                    "song": title,
+                    "artist": artist,
+                    "videos": [],
+                    "error": "YouTube search request failed",
+                }
+            )
 
     return results
-

@@ -35,7 +35,7 @@ def youtube_agent(playlist: Playlist) -> Playlist:
 
     download = download_audio_batch(batch, session_dir)
     shutil.rmtree(session_dir, ignore_errors=True)
-    playlist_image = create_playlist_cover(download)
+    playlist_image = create_playlist_cover(download, session_id)
 
     playlist.session_id = session_id
     playlist.album_cover = playlist_image

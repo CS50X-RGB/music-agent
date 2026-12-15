@@ -1,7 +1,8 @@
-from langchain_groq import ChatGroq
 from dotenv import load_dotenv
+from langchain_groq import ChatGroq
 
 load_dotenv()
+
 
 def get_llm():
     return ChatGroq(
