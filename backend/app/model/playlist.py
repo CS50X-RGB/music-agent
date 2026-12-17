@@ -30,6 +30,8 @@ class Playlist(Base):
         nullable=False,
     )
 
+    playlist_cover: Mapped[str | None] = mapped_column(Text, nullable=True)
+
     user_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
         ForeignKey("users.id", ondelete="CASCADE"),

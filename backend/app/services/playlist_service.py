@@ -4,12 +4,12 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
 from agent.app.aws.s3 import s3
+from agent.app.cache.album_redis import redis
 from backend.app.model.playlist import Playlist, PlaylistSong
 from backend.app.repositories.playlist_repository import PlaylistRepo
 from backend.app.schemas.playlist import (
     PlaylistAll,
     PlaylistCreate,
-    PlaylistSongCreate,
     PlaylistSongSchema,
 )
 
@@ -18,6 +18,7 @@ class PlaylistService:
     def __init__(self):
         self.repo = PlaylistRepo()
         self.s3 = s3
+        self.redis = redis
 
     def create_playlist(
         self,
@@ -25,9 +26,11 @@ class PlaylistService:
         user: UUID,
         data: PlaylistCreate,
     ) -> Playlist:
+        encoded_image = self.redis.get(f"music-agent:playlist-cover:{data.session_id}")
         playlist = Playlist(
             user_id=user,
             name=data.name,
+            playlist_cover=encoded_image,
             songs=[
                 PlaylistSong(
                     title=song.Title,
@@ -44,7 +47,7 @@ class PlaylistService:
         )
         # saving to aws saved state
         self.s3.move_session_to_saved(data.session_id)
-
+        self.redis.delete(f"music-agent:playlist-cover:{data.session_id}")
         return self.repo.create(db, playlist)
 
     def get_playlist(self, db: Session, playlist_id: UUID) -> Playlist | None:
