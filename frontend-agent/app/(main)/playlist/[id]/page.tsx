@@ -8,7 +8,7 @@ import { useMusicPlayer } from "@/context/useMusicPlayer";
 import MusicPlayerMain from "@/components/MusicPlayerMain/page";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { playlistRouter } from "@/core/api/apiRoutes";
-import { postData } from "@/core/api/apiHandler";
+import { getData, postData } from "@/core/api/apiHandler";
 import { Heart } from "lucide-react";
 
 export default function Playlist() {
@@ -53,6 +53,14 @@ export default function Playlist() {
       );
     },
   });
+
+  const { data: albumCover, isFetched: isFetch } = useQuery({
+    queryKey: ["playlist", playlistId],
+    queryFn: async () => {
+      return getData(`${playlistRouter.albumCover}/${playlistId}`, {});
+    },
+  });
+
   useEffect(() => {
     if (data) {
       setPlaylistName(data.playlist_name);

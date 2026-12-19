@@ -2,9 +2,8 @@ from uuid import UUID
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
-
+from agent.app.cache.redis import redis
 from agent.app.aws.s3 import s3
-from agent.app.cache.album_redis import redis
 from backend.app.model.playlist import Playlist, PlaylistSong
 from backend.app.repositories.playlist_repository import PlaylistRepo
 from backend.app.schemas.playlist import (
@@ -36,7 +35,7 @@ class PlaylistService:
                     title=song.Title,
                     album_cover=song.album_cover,
                     artist=song.Artist,
-                    reason=song.Reason,
+                    reaoson=song.Reason,
                     duration=song.Duration,
                     url=song.AudioUrl,
                     s3_key=song.ObjectKey,
@@ -49,6 +48,12 @@ class PlaylistService:
         self.s3.move_session_to_saved(data.session_id)
         self.redis.delete(f"music-agent:playlist-cover:{data.session_id}")
         return self.repo.create(db, playlist)
+
+    def get_cover_photo(self, db: Session, session_id: UUID) -> str | None:
+        cover = self.redis.get(f"music-agent:playlist-cover:{session_id}")
+        if not cover:
+            return None
+        return f"data:image/jpeg;base64,{cover}"
 
     def get_playlist(self, db: Session, playlist_id: UUID) -> Playlist | None:
         stmt = (

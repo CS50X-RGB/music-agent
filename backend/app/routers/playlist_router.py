@@ -39,6 +39,17 @@ def get_my_playlists(request: Request, db: Session = Depends(get_db)):
     return playlists
 
 
+@router.get("/cover/{session_id}")
+def get_cover_playlist(session_id: UUID, req: Request, db: Session = Depends(get_db)):
+    cover_photo = service.get_cover_photo(db, session_id=session_id)
+    if cover_photo is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="cover photo for playlist not found",
+        )
+    return cover_photo
+
+
 @router.get("/{playlist_id}")
 def get_playlist(playlist_id: UUID, db: Session = Depends(get_db)):
     playlist = service.get_playlist(db, playlist_id)

@@ -2,9 +2,8 @@ import base64
 from io import BytesIO
 
 import requests
+from agent.app.cache.redis import redis
 from PIL import Image
-
-from agent.app.cache.album_redis import redis
 
 
 def create_playlist_cover(uploaded_songs, session_id):
